@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>刘客 Kerwin | 资深产品经理作品集</title>
+    <style>
+        :root {
+            --primary: #1e293b;
+            --accent: #0284c7;
+            --bg: #f8fafc;
+            --text-main: #334155;
+            --text-light: #64748b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif; 
+            background: var(--bg); 
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* 导航 */
+        nav {
+            position: fixed; top: 0; width: 100%; background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(10px); z-index: 100; border-bottom: 1px solid #e2e8f0;
+        }
+        .nav-content { max-width: 1100px; margin: 0 auto; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-weight: bold; font-size: 1.4rem; color: var(--primary); letter-spacing: 1px; }
+        .nav-links a { text-decoration: none; color: var(--text-main); margin-left: 25px; font-size: 0.9rem; font-weight: 500; transition: 0.3s; }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* Hero */
+        .hero { 
+            padding: 140px 20px 80px; max-width: 1100px; margin: 0 auto;
+            display: grid; grid-template-columns: 1.5fr 1fr; align-items: center;
+        }
+        .hero-text h1 { font-size: 3rem; color: var(--primary); margin-bottom: 15px; }
+        .hero-text h2 { font-size: 1.2rem; color: var(--accent); margin-bottom: 25px; font-weight: 500; letter-spacing: 2px; }
+        .hero-intro { background: #fff; padding: 25px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .hero-intro ul { list-style: none; }
+        .hero-intro li { margin-bottom: 12px; font-size: 0.95rem; display: flex; align-items: flex-start; }
+        .hero-intro li::before { content: "•"; color: var(--accent); font-weight: bold; margin-right: 10px; }
+
+        /* 通用标题 */
+        .section-title { text-align: center; margin: 80px 0 50px; }
+        .section-title h2 { font-size: 2rem; color: var(--primary); position: relative; display: inline-block; }
+        .section-title h2::after { content: ""; position: absolute; bottom: -10px; left: 0; width: 50%; height: 4px; background: var(--accent); border-radius: 2px; }
+
+        /* 项目卡片 */
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        .project-item { 
+            background: #fff; border-radius: 20px; padding: 40px; margin-bottom: 40px;
+            display: grid; grid-template-columns: 1fr 280px; gap: 40px;
+            border: 1px solid #f1f5f9; transition: 0.4s;
+            position: relative; overflow: hidden;
+        }
+        .project-item:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+
+        .project-info h3 { font-size: 1.5rem; margin-bottom: 10px; color: var(--primary); }
+        .project-meta { font-size: 0.85rem; color: var(--accent); font-weight: 600; margin-bottom: 20px; text-transform: uppercase; }
+        .project-detail h4 { font-size: 1rem; margin: 15px 0 5px; color: #1e293b; }
+        .project-detail p { font-size: 0.9rem; color: var(--text-light); margin-bottom: 10px; }
+        
+        .achievement-box { background: #f0f9ff; padding: 15px; border-radius: 10px; margin-top: 20px; }
+        .achievement-box strong { color: #0369a1; font-size: 0.9rem; display: block; margin-bottom: 5px; }
+        .achievement-box p { color: #075985; font-weight: 500; margin-bottom: 0; }
+
+        /* 二维码链接区 */
+        .project-link-area { 
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            border-left: 1px dashed #e2e8f0; padding-left: 20px;
+        }
+        .qr-placeholder {
+            width: 140px; height: 140px; background: #f8fafc; border: 1px solid #e2e8f0;
+            display: flex; align-items: center; text-align: center; border-radius: 10px;
+            font-size: 0.75rem; color: var(--text-light); padding: 10px; margin-bottom: 20px;
+        }
+        .view-btn {
+            background: var(--primary); color: #fff; text-decoration: none; padding: 12px 25px;
+            border-radius: 50px; font-size: 0.9rem; font-weight: 500; transition: 0.3s;
+            display: inline-flex; align-items: center;
+        }
+        .view-btn:hover { background: var(--accent); }
+        .view-btn i { margin-left: 8px; font-style: normal; }
+
+        /* 联系方式 */
+        .contact-footer { background: var(--primary); color: #fff; padding: 60px 20px; text-align: center; margin-top: 100px; }
+        .contact-info { margin-top: 30px; display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; }
+        .info-item span { display: block; font-size: 0.8rem; opacity: 0.6; margin-bottom: 5px; }
+        .info-item strong { font-size: 1.2rem; }
+
+        @media (max-width: 850px) {
+            .hero { grid-template-columns: 1fr; padding-top: 100px; }
+            .project-item { grid-template-columns: 1fr; }
+            .project-link-area { border-left: none; border-top: 1px dashed #e2e8f0; padding-top: 30px; padding-left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-content">
+            <div class="logo">KERWIN.LIU</div>
+            <div class="nav-links">
+                <a href="#about">介绍</a>
+                <a href="#projects">项目案例</a>
+                <a href="#contact">联系我</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="about">
+        <div class="hero-text">
+            <h2>SENIOR PRODUCT MANAGER</h2>
+            <h1>刘客 (Kerwin)</h1>
+            <p style="font-size: 1.1rem; color: var(--text-light); margin-bottom: 30px;">
+                12年在职经验 | 聚焦智慧康养、互联网医疗、AI陪伴、商保服务
+            </p>
+            <div class="hero-intro">
+                <ul>
+                    <li><strong>产品经验：</strong>6年toB端、4年toC端产品经验，涉及互联网SaaS、B2B2C、toG等</li>
+                    <li><strong>核心场景：</strong>聚焦智慧康养、互联网医疗、慢病管理、商保四大场景，主导多款0-1产品</li>
+                    <li><strong>综合能力：</strong>擅长从业务建模到交付闭环，具备强需求挖掘、项目管理及跨部门推动能力</li>
+                    <li><strong>专业认证：</strong>PMP认证项目经理，熟练使用Axure, Figma, Xmind, PS/AI</li>
+                </ul>
+            </div>
+        </div>
+        <div style="text-align: right;" class="hide-mobile">
+            <svg width="300" height="300" viewBox="0 0 200 200">
+                <rect x="20" y="20" width="160" height="160" rx="20" fill="#e2e8f0"/>
+                <circle cx="100" cy="100" r="40" fill="#0284c7" opacity="0.1"/>
+                <path d="M70 100 L130 100 M100 70 L100 130" stroke="#0284c7" stroke-width="2"/>
+            </svg>
+        </div>
+    </section>
+
+    <div class="section-title" id="projects">
+        <h2>精选项目案例</h2>
+        <p style="color: var(--text-light); margin-top: 10px;">基于真实业务场景的 0-1 深度复盘</p>
+    </div>
+
+    <div class="container">
+        <div class="project-item">
+            <div class="project-info">
+                <div class="project-meta">SaaS / B2B2C / 智慧康养</div>
+                <h3>爱载Carelink+ 智慧康养SAAS服务平台</h3>
+                <div class="project-detail">
+                    <h4>项目目标</h4>
+                    <p>通过升级iCare智能居家康养服务系统，平台实现对加盟B端租户服务管理（租户配置、量表、支付、订单等），打造康复线上服务平台。</p>
+                    <h4>核心挑战</h4>
+                    <p>0-1搭建租户管理端及业务中台；重构原有写死的量表库，支持根据业务签约情况灵活配置不同评估服务。</p>
+                    <div class="achievement-box">
+                        <strong>项目成就</strong>
+                        <p>2023.12新增31家加盟机构签约；认知及骨折评估效率较老版本提升41%。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="project-link-area">
+                <div class="qr-placeholder">请在代码此处替换您的二维码图片</div>
+                <a href="#" class="view-btn">查看项目详情<i>→</i></a>
+            </div>
+        </div>
+
+        <div class="project-item">
+            <div class="project-info">
+                <div class="project-meta">toC / 移动端H5 / 商保权益</div>
+                <h3>中国人保寿险“暖心岁悦”居家适老化评估</h3>
+                <div class="project-detail">
+                    <h4>项目目标</h4>
+                    <p>设计商保权益兑换服务，涵盖权益激活-适老化评估-生成建议-产品推荐的全链路闭环。</p>
+                    <h4>核心挑战</h4>
+                    <p>设计既专业又通俗的报告，选取身体、全屋、客厅等6大维度，以雷达图形式输出评分及建议。</p>
+                    <div class="achievement-box">
+                        <strong>项目成就</strong>
+                        <p>成为中国人保寿险唯一服务供应商；截止2023.11合同采购额度为300w。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="project-link-area">
+                <div class="qr-placeholder">请在代码此处替换您的二维码图片</div>
+                <a href="#" class="view-btn">查看项目详情<i>→</i></a>
+            </div>
+        </div>
+
+        <div class="project-item">
+            <div class="project-info">
+                <div class="project-meta">SaaS / 慢病管理 / 智能硬件</div>
+                <h3>MMC健康便利店 - 慢病管理系统</h3>
+                <div class="project-detail">
+                    <h4>项目目标</h4>
+                    <p>对接欧姆龙医疗硬件，为药房用户提供身高体重、血压、肺功能、动脉硬化、眼底等5项数据检测及健康报告服务。</p>
+                    <h4>核心挑战</h4>
+                    <p>解决多设备持续生成数据导致的报告匹配错误问题；打磨符合慢病人群特征的科普报告Layout。</p>
+                    <div class="achievement-box">
+                        <strong>项目成就</strong>
+                        <p>药店相关保健品类销售额同比增加11.7%；新增注册用户1.2w，活跃占比56.8%。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="project-link-area">
+                <div class="qr-placeholder">请在代码此处替换您的二维码图片</div>
+                <a href="#" class="view-btn">查看项目详情<i>→</i></a>
+            </div>
+        </div>
+
+        <div class="project-item">
+            <div class="project-info">
+                <div class="project-meta">toB / AI影像 / 辅助诊断</div>
+                <h3>ScrynPro™ - 肺小结节智能辅助筛查系统</h3>
+                <div class="project-detail">
+                    <h4>项目目标</h4>
+                    <p>0-1搭建肺部AI辅助诊断系统，支持本地部署与API调用，包含权限、数据管理及报告生成全闭环。</p>
+                    <h4>核心挑战</h4>
+                    <p>与上海华东医院联合开发肺炎筛查特别版，参与肺炎模型训练及系统落地部署。</p>
+                    <div class="achievement-box">
+                        <strong>项目成就</strong>
+                        <p>与钟南山基金会合作参与抗疫；全国影像科室部署完成35家；签约爱康国宾体检。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="project-link-area">
+                <div class="qr-placeholder">请在代码此处替换您的二维码图片</div>
+                <a href="#" class="view-btn">查看项目详情<i>→</i></a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="contact-footer" id="contact">
+        <h2>与我联系</h2>
+        <p>诚邀行业交流与合作机会</p>
+        <div class="contact-info">
+            <div class="info-item">
+                <span>电话 / 微信</span>
+                <strong>131-2219-0238</strong>
+            </div>
+            <div class="info-item">
+                <span>个人邮箱</span>
+                <strong>keeerliu@gmail.com</strong>
+            </div>
+            <div class="info-item">
+                <span>毕业院校</span>
+                <strong>中原工学院 — 工业设计</strong>
+            </div>
+        </div>
+        <p style="margin-top: 50px; font-size: 0.7rem; opacity: 0.4;">© 2025 Kerwin Liu. 网页内容基于个人真实履历</p>
+    </footer>
+
+</body>
+</html>
